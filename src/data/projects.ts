@@ -481,4 +481,115 @@ export const projects: readonly Project[] = [
       repo: "https://github.com/Bileljb/RackMind",
     },
   },
+  {
+    slug: "the-fine-print",
+    title: "The Fine Print",
+    tagline:
+      "A personal finance publication: animated explainer videos plus a fast, fully sourced companion blog.",
+    status: "complete",
+    featured: true,
+    order: 5,
+    summary:
+      "A content system that turns one researched money topic into an animated video, captions, Shorts and an SEO article with sources, calculators and charts, published by a git push.",
+    problem:
+      "Finance content is full of unsourced claims and vague advice, and producing one good explainer by hand means research, scripting, animation, voice, editing and a separate article. For a one-person publication, doing all of that every week by hand isn't realistic.",
+    solution:
+      "A pipeline where the script is the single source of truth. Each line is voiced, the clip lengths drive the animation timing, and a scene engine renders every frame from code. The same research feeds a Next.js blog where each article has typed frontmatter, numbered footnotes, worked-out math and a calculator. Publishing is a git push: Cloudflare rebuilds the static site and it's live in a few minutes.",
+    role: "Solo project: research and editorial rules, the blog architecture and content schema, static export and Cloudflare deployment, and the video engine, built with AI pair-programming (Claude Code).",
+    features: [
+      "Static Next.js 16 blog with MDX articles and a Zod-validated content schema (title lengths, sources, key takeaways)",
+      "Custom MDX components: numbered footnotes, a step-by-step math breakdown, stat cards, comparisons and callouts",
+      "Built-in calculators, full-text search, topics, RSS feed, sitemap and JSON-LD structured data",
+      "SEO checks at build time that warn when an article's keyword is missing from the title, description or headings",
+      "Static export deployed on Cloudflare from GitHub: every push to main goes live in 2 to 4 minutes",
+      "Video engine that times every animation from the voice clip lengths, so visuals always land on the spoken word",
+      "SVG scene library (charts, counters, receipts, stamps, money flows) rendered frame by frame in headless Chromium",
+      "Parallel chunked rendering: an 8-minute 1080p video renders in about 8 minutes on 2 CPU cores",
+      "Automatic sound design: every animation emits an event (pop, whoosh, stamp, count-up) that the audio mixer turns into a sound effect",
+      "One script produces the full package: video, captions, 3 vertical Shorts, thumbnails and the article images",
+    ],
+    stack: [
+      { group: "Frontend", items: ["Next.js 16", "React", "TypeScript", "MDX", "Tailwind CSS"] },
+      { group: "Backend", items: ["Zod", "Fuse.js search", "Python", "Playwright", "FFmpeg"] },
+      { group: "Infra", items: ["Cloudflare (static assets)", "GitHub", "Static export"] },
+      { group: "Tooling", items: ["Vitest", "ESLint", "Prettier"] },
+    ],
+    cardStack: [
+      "Next.js",
+      "MDX",
+      "TypeScript",
+      "Zod",
+      "Cloudflare",
+      "Python",
+      "Playwright",
+      "FFmpeg",
+    ],
+    decisions: [
+      {
+        title: "Why a static export instead of a server",
+        why: "Articles only change when I publish, so there's nothing to compute per request. A static export is fast, can't go down under traffic and costs nothing to host on Cloudflare. The trade-off: per-article share images and server caching had to go, so each article uses its hero image as its share image.",
+      },
+      {
+        title: "Why the content schema is strict",
+        why: "Trust is the product. The schema rejects an article with no sources, a meta description outside 140 to 160 characters, or a missing key takeaway, so a bad article fails the build instead of reaching readers.",
+      },
+      {
+        title: "Why the voice drives the animation",
+        why: "Hard-coded animation times break every time a line is re-recorded. Instead, every element is scheduled relative to the line it belongs to, so changing the script or re-generating a clip re-times the whole video automatically.",
+      },
+      {
+        title: "Why render a web page instead of using a video editor",
+        why: "Scenes are SVG and JavaScript, which makes them reusable, testable as still images and versionable in git. A render(t) function draws any moment exactly, so the video can be filmed in parallel chunks and spot-checked frame by frame.",
+      },
+    ],
+    screenshots: [
+      {
+        src: "/projects/the-fine-print/blog-home.webp",
+        alt: "The Fine Print blog home page with the headline “We read the fine print so you don’t have to” and cards explaining that every video has a companion article",
+        width: 1600,
+        height: 900,
+        caption: "Blog home page",
+      },
+      {
+        src: "/projects/the-fine-print/blog-article.webp",
+        alt: "Article page “How Costco Really Makes Money (It’s Not the Food)” with breadcrumb, fact-checked date, reading time, hero image and a table of contents",
+        width: 1600,
+        height: 900,
+        caption: "Article page with fact-check date and table of contents",
+      },
+      {
+        src: "/projects/the-fine-print/blog-math.webp",
+        alt: "A math breakdown box showing the Costco Executive break-even calculation step by step, followed by a “what you think vs what you pay” comparison",
+        width: 1600,
+        height: 900,
+        caption: "Custom MDX components: math breakdown and comparison",
+      },
+      {
+        src: "/projects/the-fine-print/blog-articles.webp",
+        alt: "All articles page with topic filters and article cards showing category, title, summary and reading time",
+        width: 1600,
+        height: 900,
+        caption: "Articles list with topic filters",
+      },
+      {
+        src: "/projects/the-fine-print/video-follow-100.webp",
+        alt: "Animated video frame splitting $100 into $88.91 paid to makers, $9.15 for running the warehouses and $1.94 left over, with small icons for workers, rent, trucks and lights",
+        width: 1600,
+        height: 900,
+        caption: "Video engine: a stacked bar that builds in sync with the voice",
+      },
+      {
+        src: "/projects/the-fine-print/video-donut.webp",
+        alt: "Animated video frame with a donut chart showing that 51% of operating profit is the membership fee",
+        width: 1600,
+        height: 900,
+        caption: "Every number on screen counts up or draws in",
+      },
+    ],
+    links: {
+      live: "https://the-fine-print.thefineprint59.workers.dev",
+      repo: "https://github.com/Bileljb/The-Fine-Print",
+    },
+    videoUrl: "https://www.youtube.com/watch?v=K08kefC2FKQ",
+  },
 ];
