@@ -19,7 +19,7 @@ export default function Hero() {
               <span className="bg-accent absolute inline-flex size-full rounded-full opacity-75 motion-safe:animate-ping" />
               <span className="bg-accent relative inline-flex size-2 rounded-full" />
             </span>
-            Open to remote work
+            Open to work: remote, hybrid or on-site
           </p>
         )}
 
@@ -65,7 +65,7 @@ function SpecSheet() {
     ["Role", profile.role],
     ["Based in", profile.location],
     ["Timezone", profile.timezone],
-    ["Open to", profile.openToRemote ? "Remote roles" : "On-site roles"],
+    ["Open to", profile.openToRemote ? "Remote, hybrid, on-site" : "On-site roles"],
     ["Core stack", coreStack.join(" · ")],
   ];
 

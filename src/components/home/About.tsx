@@ -11,7 +11,9 @@ export default function About() {
     .flatMap((g) => g.items)
     .filter((s, i, all) => all.indexOf(s) === i)
     .slice(0, 6)
-    .join(", ")}.${profile.openToRemote ? " Open to remote roles." : ""}`;
+    .join(
+      ", ",
+    )}.${profile.openToRemote ? " Open to full stack roles: remote, hybrid or on-site." : ""}`;
 
   return (
     <Section id="about" index="03" label="About" title="About me">

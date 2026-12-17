@@ -9,7 +9,7 @@ import { usePageMeta } from "../hooks/usePageMeta.ts";
 export default function Home() {
   usePageMeta({
     title: `${profile.name} · ${profile.role}`,
-    description: `${profile.name} is a ${profile.role.toLowerCase()} from ${profile.location}, building with React, Node, TypeScript and PostgreSQL.${profile.openToRemote ? " Open to remote work." : ""}`,
+    description: `${profile.name} is a ${profile.role.toLowerCase()} from ${profile.location}, building with React, Node, TypeScript and PostgreSQL.${profile.openToRemote ? " Open to full stack roles (remote, hybrid, on-site)." : ""}`,
   });
 
   return (
