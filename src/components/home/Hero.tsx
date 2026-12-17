@@ -4,7 +4,7 @@ import { assetUrl } from "../../lib/assetUrl.ts";
 import ButtonLink from "../ui/ButtonLink.tsx";
 import TodoText from "../ui/TodoText.tsx";
 
-const coreStack = ["React", "Node.js", "TypeScript", "PostgreSQL"];
+const coreStack = ["React", "Next.js", "Node.js", "FastAPI", "PostgreSQL"];
 
 export default function Hero() {
   return (
